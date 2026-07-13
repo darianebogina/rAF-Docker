@@ -5,19 +5,19 @@ let y = 0;
 let v = 0;
 let rafId = null;
 
-const gravitation = 0.8;
-const damping = 0.7;
-const frameHeight = 402;
-const ballSize = 80;
-const floor = frameHeight - ballSize;
+const GRAVITATION = 0.8;
+const DAMPING = 0.7;
+const FRAME_HEIGHT = 402;
+const BALL_SIZE = 80;
+const FLOOR = FRAME_HEIGHT - BALL_SIZE;
 
 const animate = () => {
-  v += gravitation;
+  v += GRAVITATION;
   y  += v;
 
-  if (y >= floor) {
-    y = floor;
-    v = -v * damping;
+  if (y >= FLOOR) {
+    y = FLOOR;
+    v = -v * DAMPING;
 
     if (Math.abs(v) < 0.5) {
       v = 0;
