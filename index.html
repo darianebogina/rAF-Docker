@@ -3,18 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
-    <title>Hello from docker</title>
+    <title>requestAnimationFrame</title>
 </head>
 <body>
-    <div class="container">
-        <h1>Hello world in docker</h1>
-        <!--    <img src="https://miro.medium.com/v2/resize:fit:2000/format:webp/1*VnpBtgPEMsn8ewZV-_r3lQ.jpeg" alt="docker" class="kit">-->
-        <div class="frame">
-            <img src="./assets/3077534_18679.svg" alt="docker" class="ball">
-        </div>
-        <button class="button">Restart</button>
-    </div>
-    <script src="index2.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/app/index.tsx"></script>
 </body>
 </html>
