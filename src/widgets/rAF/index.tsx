@@ -7,14 +7,16 @@ export const BallAnimation = () => {
     const ballPhysics = useRef({y: 0, v: 0, rafId: 0});
 
     useEffect(() => {
-        if (ballRef.current) {
-            start({element: ballRef.current, state: ballPhysics.current});
+        if (!ballRef.current) {
+            return;
         }
+        start({element: ballRef.current, physicsState: ballPhysics.current});
+        return () => cancelAnimationFrame(ballPhysics.current.rafId);
     }, []);
 
     const handleClick = () => {
         if (ballRef.current) {
-            start({element: ballRef.current, state: ballPhysics.current});
+            start({element: ballRef.current, physicsState: ballPhysics.current});
         }
     };
 

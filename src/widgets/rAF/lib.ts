@@ -16,21 +16,26 @@ type AnimateParams = {
 }
 
 export const animate = ({element, physicsState}: AnimateParams) => {
-    physicsState.v += GRAVITY;
-    physicsState.y += physicsState.v;
+    let {y, v} = physicsState;
 
-    if (physicsState.y >= FLOOR) {
-        physicsState.y = FLOOR;
-        physicsState.v = -physicsState.v * DAMPING;
+    v += GRAVITY;
+    y += v;
 
-        if (Math.abs(physicsState.v) < 0.5) {
+    if (y >= FLOOR) {
+        y = FLOOR;
+        v = -v * DAMPING;
+
+        if (Math.abs(v) < 0.5) {
+            physicsState.y = FLOOR;
             physicsState.v = 0;
-            element.style.transform = `translateY(${physicsState.y}px)`;
+            element.style.transform = `translateY(${y}px)`;
             return;
         }
     }
 
-    element.style.transform = `translateY(${physicsState.y}px)`;
+    physicsState.y = y;
+    physicsState.v = v;
+    element.style.transform = `translateY(${y}px)`;
     physicsState.rafId = requestAnimationFrame(() => animate({element, physicsState}));
 }
 
